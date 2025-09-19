@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turismo em Wolfireland</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        dark: '#1F2937',
+                        light: '#F9FAFB'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-color: #1e40af;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid #3B82F6;
+            color: #3B82F6;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header/Navbar -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-mountain text-primary text-2xl mr-2"></i>
+                <h1 class="text-xl font-bold text-dark">Turismo em Wolfireland</h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#" class="text-gray-700 hover:text-primary transition">Início</a>
+                <a href="#" class="text-gray-700 hover:text-primary transition">Sobre</a>
+                <a href="#" class="text-gray-700 hover:text-primary transition">Contato</a>
+            </nav>
+            
+            <button class="md:hidden text-gray-700">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern py-16 md:py-24 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-4">Descubra a Magia de Wolfireland</h2>
+            <p class="text-xl md:text-2xl mb-8">Uma experiência única em uma cidade cheia de encantos</p>
+            
+            <!-- Search Bar -->
+            <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-2 flex">
+                <input type="text" placeholder="Buscar pontos turísticos, restaurantes, atividades..." class="flex-grow px-4 py-2 focus:outline-none text-gray-800">
+                <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">Buscar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabs Section -->
+    <section class="container mx-auto px-4 py-8">
+        <div class="flex justify-center border-b mb-8">
+            <button id="tab-turisticos" class="tab-button px-6 py-3 text-lg font-medium tab-active">Pontos Turísticos</button>
+            <button id="tab-restaurantes" class="tab-button px-6 py-3 text-lg font-medium">Restaurantes</button>
+            <button id="tab-culturais" class="tab-button px-6 py-3 text-lg font-medium">Atividades Culturais</button>
+        </div>
+        
+        <!-- Cards Container -->
+        <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Pontos Turísticos (conteúdo inicial) -->
+            <div class="tab-content" id="content-turisticos">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Montanhas de Wolfireland" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Montanhas de Wolfire</h3>
+                        <p class="text-gray-600 mb-4">Uma vista deslumbrante das montanhas que cercam a cidade, perfeita para fotos e caminhadas.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Norte da Cidade</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1519885277449-12eee5564d68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Lago Sereno" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Lago Sereno</h3>
+                        <p class="text-gray-600 mb-4">Um lago cristalino ideal para passeios de barco, natação e piqueniques à beira d'água.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Parque Central</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1515586838455-8f8f940d6853?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Jardim Botânico" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Jardim Botânico</h3>
+                        <p class="text-gray-600 mb-4">Mais de 500 espécies de plantas locais e exóticas em um ambiente cuidadosamente projetado.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Zona Leste</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Restaurantes (conteúdo escondido inicialmente) -->
+            <div class="tab-content hidden" id="content-restaurantes">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Sabor da Montanha" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Sabor da Montanha</h3>
+                        <p class="text-gray-600 mb-4">Culinária local com ingredientes frescos e orgânicos, em um ambiente rústico e acolhedor.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Centro Histórico</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Mar & Serra" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Mar & Serra</h3>
+                        <p class="text-gray-600 mb-4">Frutos do mar frescos com toques da culinária internacional em um ambiente sofisticado.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Beira do Lago</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Doce Wolfire" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Doce Wolfire</h3>
+                        <p class="text-gray-600 mb-4">Confeitaria artesanal com doces típicos e sobremesas internacionais. Imperdível!</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Praça Central</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Atividades Culturais (conteúdo escondido inicialmente) -->
+            <div class="tab-content hidden" id="content-culturais">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Festival de Inverno" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Festival de Inverno</h3>
+                        <p class="text-gray-600 mb-4">Celebração anual com música ao vivo, comidas típicas e exposições de arte locais.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span>Julho</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Museu de História" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Museu de História</h3>
+                        <p class="text-gray-600 mb-4">Exposições interativas contando a fascinante história da colonização de Wolfireland.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            <span>Centro Cultural</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Tour Noturno" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Tour Noturno</h3>
+                        <p class="text-gray-600 mb-4">Passeio guizado para conhecer a cidade iluminada e suas lendas urbanas fascinantes.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>20h às 22h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="bg-gray-100 py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8">Mapa de Wolfireland</h2>
+            
+            <div class="bg-white rounded-xl shadow-lg p-4">
+                <div class="h-96 bg-gray-300 rounded-lg flex items-center justify-center">
+                    <p class="text-gray-600 text-lg">Mapa interativo com localização dos pontos turísticos, restaurantes e atividades</p>
+                    <!-- Aqui seria integrado um mapa real como Google Maps ou similar -->
+                </div>
+                
+                <div class="flex flex-wrap justify-center mt-6 gap-4">
+                    <div class="flex items-center">
+                        <div class="w-4 h-4 bg-blue-500 rounded-full mr-2"></div>
+                        <span class="text-sm">Pontos Turísticos</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-4 h-4 bg-green-500 rounded-full mr-2"></div>
+                        <span class="text-sm">Restaurantes</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-4 h-4 bg-yellow-500 rounded-full mr-2"></div>
+                        <span class="text-sm">Atividades Culturais</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-12 bg-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Fique por dentro das novidades</h2>
+            <p class="text-xl mb-8">Cadastre-se para receber informações sobre eventos e promoções</p>
+            
+            <form class="max-w-md mx-auto flex">
+                <input type="email" placeholder="Seu e-mail" class="flex-grow px-4 py-3 rounded-l-lg focus:outline-none text-gray-800">
+                <button type="submit" class="bg-accent px-6 py-3 rounded-r-lg hover:bg-yellow-600 transition">Cadastrar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Turismo em Wolfireland</h3>
+                    <p class="text-gray-400">Descubra os encantos desta cidade única e planeje sua visita perfeita.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Links Rápidos</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sobre Nós</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Contato</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Conecte-se</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 Turismo em Wolfireland. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Funcionalidade das abas
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab-button');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remover classe ativa de todas as abas
+                    tabs.forEach(t => t.classList.remove('tab-active', 'text-primary'));
+                    tabs.forEach(t => t.classList.add('text-gray-600'));
+                    
+                    // Adicionar classe ativa à aba clicada
+                    tab.classList.add('tab-active', 'text-primary');
+                    tab.classList.remove('text-gray-600');
+                    
+                    // Esconder todos os conteúdos
+                    contents.forEach(content => content.classList.add('hidden'));
+                    
+                    // Mostrar o conteúdo correspondente
+                    const contentId = 'content-' + tab.id.split('-')[1];
+                    document.getElementById(contentId).classList.remove('hidden');
+                });
+            });
+            
+            // Funcionalidade de busca
+            const searchInput = document.querySelector('input[type="text"]');
+            const searchButton = document.querySelector('button');
+            
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.toLowerCase();
+                if (searchTerm.trim() !== '') {
+                    alert(`Buscando por: ${searchTerm}`);
+                    // Em uma implementação real, aqui você filtraria os resultados
+                    searchInput.value = '';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
